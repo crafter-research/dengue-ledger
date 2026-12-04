@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "project": "X2 / dengue-ledger",
+  "end_date": "SE 26 de 2027 (oráculo cierra SE 34 de 2027)",
+  "count": 1,
+  "latest": {
+    "snapshot_id": "2026-12-04-d8b33522d109",
+    "fetched_at_utc": "2026-12-04T01:44:30Z",
+    "cut_ts": "2026-12-03",
+    "last_modified": "Thu, 03 Dec 2026 17:12:42 GMT",
+    "content_bytes": 18928285,
+    "sha256": "d8b33522d1096a8d458ddefa46a2d45ef9cf7fc941db6b12d11b137f5b3052d2",
+    "widgets_count": 38,
+    "anomaly": null,
+    "source_url": "https://app7.dge.gob.pe/maps2/sala_diaria_dengue.html"
+  }
+}
