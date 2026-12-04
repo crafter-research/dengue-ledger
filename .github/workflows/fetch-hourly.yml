@@ -1,0 +1,36 @@
+name: Fetch Sala Diaria Dengue (Hourly V1)
+
+on:
+  schedule:
+    - cron: "15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install dependencies
+        run: uv sync --frozen || uv sync
+      - name: Run hourly capture (raw goes to private R2 only)
+        env:
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: uv run python -m dengue_ledger.fetch --once
+      - name: Commit public hashes, OTS proofs and status bundle only
+        run: |
+          git config user.name "crafter-research-bot"
+          git config user.email "research@crafter.ing"
+          git add data/hashes.jsonl data/manifest.json data/public_bundle/status.json proofs/
+          if git diff --cached --quiet; then
+            echo "No new snapshot."
+          else
+            git commit -m "chore(capture): record CDC dengue snapshot hash"
+            git push
+          fi
