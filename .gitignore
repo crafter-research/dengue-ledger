@@ -1,0 +1,12 @@
+# Private raw CDC HTML snapshots (contain district-level tables; Ley 29733)
+# NEVER commit raw/ to git! Store privately in R2 or encrypted local archive.
+raw/
+*.html
+*.html.gz
+
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.env
