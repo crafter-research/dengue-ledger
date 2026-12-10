@@ -1,7 +1,7 @@
 {
   "project": "X2 / dengue-ledger",
-  "state": "fresh",
-  "last_checked_utc": "2026-12-09T16:50:35Z",
+  "state": "stale",
+  "last_checked_utc": "2026-12-10T06:54:30Z",
   "versions_captured": 3,
   "latest": {
     "snapshot_id": "2026-12-08-862bd39dfc96",
